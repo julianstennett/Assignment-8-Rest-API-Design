@@ -1,0 +1,42 @@
+openapi: 3.0.0
+info:
+  title: Movie Ticket Payment API
+  description: Handles payment processing for movie ticket bookings
+  version: 1.0.0
+
+paths:
+  /payments/{paymentId}:
+    get:
+      summary: Get payment details
+      parameters:
+        - name: paymentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Payment details retrieved successfully
+        '404':
+          description: Payment not found
+          
+    delete:
+      summary: Cancel payment
+      responses:
+        '200':
+          description: Payment cancelled successfully
+        '404':
+          description: Payment not found
+        '400':
+          description: Cannot cancel completed payment
+
+  /payments:
+    post:
+      summary: Process payment
+      requestBody:
+        required: true
+      responses:
+        '201':
+          description: Payment processed successfully
+        '400':
+          description: Invalid payment data
